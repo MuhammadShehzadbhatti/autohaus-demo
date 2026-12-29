@@ -38,7 +38,7 @@ footer{padding:10px 20px 44px;color:#d3d7dd}
 <main>
 <section class="top">
 <div class="t"><h1>So kann Ihr Auto aussehen</h1><p>Aus normalen Handyfotos, mit deutscher Stimme und Musik. Tippen Sie auf das Video und schalten Sie den Ton ein.</p></div>
-<video src="werbung.mp4" poster="werbung.jpg" controls playsinline preload="metadata" aria-label="Beispielwerbung für einen Opel Astra, 30 Sekunden, mit Ton"></video>
+<video src="werbung.mp4?v=2" poster="werbung.jpg?v=2" controls playsinline preload="metadata" aria-label="Beispielwerbung für einen Opel Astra, 30 Sekunden, mit Ton"></video>
 </section>
 <div class="t"><h2>Welcher Stil passt zu Ihnen?</h2><p id="hint">Merken Sie sich einfach die Nummer.</p></div>
 <section class="g" id="g"></section>
@@ -48,17 +48,17 @@ footer{padding:10px 20px 44px;color:#d3d7dd}
 // Your WhatsApp number with country code, digits only, e.g. "4917612345678". Empty = no buttons.
 var WHATSAPP = "";
 var S = [
- ["Showroom", "Für sportliche und dunkle Autos"],
- ["Weiß", "Klar und seriös, passt zu jedem Auto"],
- ["HUD", "Technisch, gut für Elektro und neue Modelle"],
- ["Stadt am Abend", "Für SUV und gehobene Klasse"],
- ["Angebot", "Wenn der Preis im Mittelpunkt steht"],
- ["Neu eingetroffen", "Für jedes neue Auto auf dem Hof"]
+ ["Stadt am Abend", "Schrift aus Glas. Für SUV und gehobene Klasse"],
+ ["Weiß", "Weiche Schilder. Klar und seriös, passt zu jedem Auto"],
+ ["Angebot", "Dicke, runde Schrift. Wenn der Preis im Mittelpunkt steht"],
+ ["Showroom", "Schrift aus Chrom. Für sportliche und dunkle Autos"],
+ ["Neu eingetroffen", "Leuchtschrift. Für jedes neue Auto auf dem Hof"],
+ ["HUD", "Große Konturschrift. Gut für Elektro und neue Modelle"]
 ];
 var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("g").innerHTML = S.map(function (s, i) {
   var n = i + 1, q = encodeURIComponent("Guten Tag, mir gefällt Stil " + n + " (" + s[0] + ") für unsere Autos.");
-  return '<article><video src="stil-' + n + '.mp4" poster="stil-' + n + '.jpg" muted loop playsinline preload="none"' + (still ? " controls" : "") + ' aria-label="Stil ' + n + ', ' + s[0] + '"></video><div class="c"><h3>' + n + ". " + s[0] + "</h3><p>" + s[1] + "</p>" +
+  return '<article><video src="stil-' + n + '.mp4?v=2" poster="stil-' + n + '.jpg?v=2" muted loop playsinline preload="none"' + (still ? " controls" : "") + ' aria-label="Stil ' + n + ', ' + s[0] + '"></video><div class="c"><h3>' + n + ". " + s[0] + "</h3><p>" + s[1] + "</p>" +
     (WHATSAPP ? '<a class="b" href="https://wa.me/' + WHATSAPP + "?text=" + q + '">Diesen Stil möchte ich</a>' : "") + "</div></article>";
 }).join("");
 if (WHATSAPP) document.getElementById("hint").textContent = "Tippen Sie auf Ihren Favoriten. WhatsApp öffnet sich mit einer fertigen Nachricht.";
