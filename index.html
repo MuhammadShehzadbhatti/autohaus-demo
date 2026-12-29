@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Muster Automobile</title>
+<meta name="description" content="Demo einer Website für Autohändler mit Fahrzeugfilm, Finanzierungsrechner und Chat-Assistent. Alle Fahrzeuge sind erfunden.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Saira";font-weight:400;font-display:swap;src:url(fonts/saira-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-weight:500;font-display:swap;src:url(fonts/saira-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-weight:600;font-display:swap;src:url(fonts/saira-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:500;font-display:swap;src:url(fonts/saira-semi-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/saira-semi-condensed-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0d1317;--bg2:#121b21;--ink:#eef5f7;--mut:#a3b4bc;--hud:#8fe3ef;--line:rgba(143,227,239,.26);--soft:rgba(143,227,239,.12);--glass:rgba(22,34,41,.62);--sig:#ff7a3d;--ok:#8ee6b0}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Semi Condensed",Saira,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(52px,7vw,96px)}.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:6px;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;text-decoration:none}.btn:hover{border-color:var(--hud);background:var(--soft)}
+.btn.pri{background:var(--hud);border-color:var(--hud);color:#07161a}.btn.pri:hover{background:#b6eff7}
+:focus-visible{outline:2px solid var(--hud);outline-offset:3px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:5px}
+input:not([type=range]):not([type=checkbox]),select,textarea{width:100%;min-height:46px;background:rgba(8,14,17,.7);border:1px solid var(--line);border-radius:4px;padding:9px 12px;font-size:16px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--hud) 50%),linear-gradient(-45deg,transparent 50%,var(--hud) 50%);background-size:6px 6px;background-position:right 17px center,right 11px center;background-repeat:no-repeat;padding-right:32px}option{background:#121b21}
+input[type=range]{width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:32px;margin-top:-15px;background:var(--hud);border:0;border-radius:2px}input[type=range]::-moz-range-thumb{width:14px;height:32px;background:var(--hud);border:0;border-radius:2px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hud);flex:none;margin:0}.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#demo{background:var(--sig);color:#1c0c04;font-size:14px;font-weight:500;text-align:center;padding:5px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(13,19,23,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.logo{display:flex;align-items:center;gap:11px;font:600 20px/1 "Saira Semi Condensed",Saira,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden}.logo svg{flex:none}.logo span{overflow:hidden;text-overflow:ellipsis}
+header nav{display:flex;gap:22px}header nav a{text-decoration:none;color:var(--mut);padding:12px 0}header nav a:hover{color:var(--ink)}
+@media(max-width:860px){header nav{display:none}}@media(max-width:420px){.logo{font-size:18px}header .btn{padding:0 13px}}
+</style>
+<div id="demo">Demo mit erfundenen Fahrzeugen und Daten</div>
+<header><div class="wrap">
+  <a class="logo" href="#start"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#8fe3ef" stroke-width="2"><path d="M2 9V2h7M21 2h7v7M28 21v7h-7M9 28H2v-7"/><path d="M7 19l3-7h10l3 7" stroke="#eef5f7"/><path d="M7 19h16" stroke="#eef5f7"/></svg><span data-name>Muster Automobile</span></a>
+  <nav><a href="#fahrzeuge">Fahrzeuge</a><a href="#finanzierung">Finanzierung</a><a href="#ankauf">Ankauf</a><a href="#kontakt">Kontakt</a></nav>
+  <button class="btn pri" data-chat>Fragen</button>
+</div></header>
+
+<style>
+#start{position:relative;background:linear-gradient(#0d1317,#141e25 34%,#18232a 70%,var(--bg));overflow:clip}
+.htext{padding-top:clamp(30px,4.5vw,60px);position:relative;z-index:2;max-width:1240px}
+h1{font-size:clamp(38px,5.2vw,60px);max-width:17em}.htext p{max-width:33em;margin-top:14px;font-size:17px;color:#c5d3d9}
+.stage{position:relative;max-width:1180px;margin:0 auto 0;aspect-ratio:1889/1037}
+.stage>img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 13%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 13%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stage svg *{fill:none;stroke:var(--hud);vector-effect:non-scaling-stroke;stroke-width:1.4}
+.stage .ring{stroke-dasharray:3 5;transform-origin:50.4% 72.5%;transform-box:view-box;animation:sp 22s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tag{position:absolute;padding:7px 12px;line-height:1.2;font-size:14px;color:var(--mut)}.tag b{display:block;color:var(--ink);font:600 clamp(18px,2.6vw,30px)/1.1 "Saira Semi Condensed",Saira,sans-serif;white-space:nowrap}
+.tag::after{content:"";position:absolute;height:1.4px;background:var(--hud);transform-origin:0 0;width:clamp(26px,6vw,84px)}.t1{left:5%;top:19%}.t1::after{left:100%;top:100%;transform:rotate(42deg)}.t2{right:4%;top:9%}.t2::after{left:0;top:100%;transform:rotate(142deg)}.t3{right:20%;bottom:4%}.t3::after{left:80%;top:0;transform:rotate(-52deg)}
+#quick{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;padding:18px;align-items:end;margin-top:-10px}
+@media(max-width:760px){.stage{width:112%;margin-left:-6%;margin-top:18px}.tag{padding:5px 9px;font-size:13px}.t1{left:8%;top:-4%}.t2{right:8%;top:-4%}.t3{right:26%;bottom:-6%}#quick{grid-template-columns:1fr 1fr;margin-top:26px}#quick .btn,#quick .full{grid-column:1/-1}}
+</style>
+<section id="start">
+  <div class="wrap htext"><h1>Geprüfte Gebrauchtwagen, sofort Probe fahren</h1><p>Sehen Sie Preis, Zustand und Monatsrate auf einen Blick. Fragen beantwortet unser Assistent auch nach Feierabend.</p></div>
+  <div class="stage">
+    <img src="img/gt.jpg" alt="Orangefarbener Kompaktsportler im Ausstellungsraum" width="1889" height="1037">
+    <svg viewBox="0 0 100 54.9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8V4h3M95 4h3v4M98 46v4h-3M5 50H2v-4"/></svg>
+    <svg viewBox="0 0 1889 1037" aria-hidden="true"><circle class="ring" cx="952" cy="752" r="152"/></svg>
+    <div class="tag glass t1"><b>280 PS</b>0–100 in 5,6 s</div><div class="tag glass t2"><b class="num">34.900 €</b>N3 Sport</div><div class="tag glass t3"><b class="num">22.600 km</b>1. Hand</div>
+  </div>
+  <div class="wrap"><form id="quick" class="glass">
+    <div class="full"><label for="qb">Was suchen Sie?</label><select id="qb"></select></div>
+    <div><label for="qp">Preis bis</label><select id="qp"><option value="40000">egal</option><option value="10000">10.000 €</option><option value="20000">20.000 €</option><option value="25000">25.000 €</option><option value="30000">30.000 €</option></select></div>
+    <div><label for="qf">Antrieb</label><select id="qf"></select></div>
+    <button class="btn pri" id="qgo">Fahrzeuge zeigen</button>
+  </form></div>
+</section>
+
+<style>
+#show{height:calc(100svh + 640vh);position:relative;background:#141d23}
+#pin{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(var(--bg),#17222a 40%,#1b262d 72%,var(--bg))}
+#cars{position:absolute;left:50%;top:49%;width:min(104vw,calc((100svh - 64px)*1.5));max-width:1500px;aspect-ratio:1600/878;transform:translate(-50%,-50%);-webkit-mask:linear-gradient(transparent,#000 16%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 16%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#cars canvas{position:absolute;inset:0;width:100%;height:100%}
+#scan{position:absolute;top:8%;bottom:8%;width:2px;margin-left:-1px;background:var(--hud);box-shadow:0 0 22px 5px rgba(143,227,239,.45);pointer-events:none}
+.sui{position:absolute;inset:64px 0 0;display:grid;grid-template:auto 1fr auto auto/minmax(0,1fr);padding-block:26px 24px;pointer-events:none}.sui a,.sui button{pointer-events:auto}
+.shead{display:flex;justify-content:space-between;align-items:start;gap:16px}.shead h2{font-size:clamp(34px,5vw,58px)}.shead p{font-size:17px;color:#c5d3d9;margin-top:4px}.shead a{flex:none;padding:11px 0;color:var(--mut);white-space:nowrap}
+.sfoot{grid-row:3;display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:end}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:16px 20px}#stats div{font-size:15px;color:var(--mut);line-height:1.25}#stats b{display:block;font:600 clamp(25px,3.3vw,42px)/1.1 "Saira Semi Condensed",Saira,sans-serif;color:var(--ink);white-space:nowrap}#stats i{display:block;height:3px;margin:8px 0 0;background:var(--soft)}#stats i::after{content:"";display:block;height:100%;width:var(--f,0%);background:var(--hud)}
+.sbuy{padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}.sbuy b{font:600 clamp(27px,3vw,38px)/1 "Saira Semi Condensed",Saira,sans-serif}.sbuy span{color:var(--hud);text-align:right;font-size:15px}.sbuy .btn{margin-top:8px}.sbuy .pri{grid-column:1}
+#snav{grid-row:4;display:flex;gap:10px;margin-top:14px}#snav button{flex:1;background:none;border:0;border-top:2px solid var(--line);padding:9px 0 6px;min-height:44px;text-align:left;cursor:pointer;color:var(--mut);font-size:15px}#snav button[aria-current=true]{border-color:var(--hud);color:var(--ink)}
+@media(max-width:760px){#cars{width:118vw;top:42%;-webkit-mask:linear-gradient(transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(transparent,#000 16%,#000 82%,transparent)}.shead p{font-size:15px}.shead a{font-size:14px;padding-top:6px}#stats b{font-size:22px}.sfoot{grid-template-columns:minmax(0,1fr);gap:10px}#stats{padding:12px 14px;gap:12px}#stats div{font-size:14px}.sbuy{padding:12px 14px}.sui{padding-block:16px 10px}#snav{margin-top:8px}}
+@media(max-height:560px){.sfoot{gap:8px}#stats,.sbuy{padding:8px 14px}.shead h2{font-size:28px}}
+</style>
+<section id="show" aria-label="Ausgewählte Fahrzeuge"><div id="pin">
+  <div id="cars"></div>
+  <div class="sui wrap"><div class="shead"><div><h2 id="sname"></h2><p id="ssub"></p></div><a href="#fahrzeuge">Direkt zum Bestand</a></div>
+  <div class="sfoot"><div id="stats" class="glass num"></div><div class="sbuy glass num"><b id="sprice"></b><span id="srate"></span><button class="btn pri" id="sbook">Probefahrt buchen</button><button class="btn" id="sopen">Details</button></div></div>
+  <div id="snav"></div></div>
+</div></section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chip{flex:none;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}.chip[aria-pressed=true]{background:var(--hud);color:#07161a;border-color:var(--hud)}
+.filt{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px;padding:18px;margin:16px 0 22px;align-items:end}
+.scale{position:relative;height:16px;margin:0 7px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%) bottom/100% 6px no-repeat}.scale i{position:absolute;bottom:0;width:3px;height:15px;margin-left:-1px;background:#4b5d66}.scale i.on{background:var(--hud)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.car{display:flex;flex-direction:column;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:6px;text-align:left;padding:0;cursor:pointer;position:relative;transition:border-color .2s}.car:hover{border-color:var(--hud)}.car img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;transition:transform .5s}.car:hover img{transform:scale(1.03)}
+.car .pic{overflow:hidden;position:relative}.car .pic::after{content:"";position:absolute;inset:10px;pointer-events:none;background:linear-gradient(var(--hud),var(--hud)) 0 0/16px 1px,linear-gradient(var(--hud),var(--hud)) 0 0/1px 16px,linear-gradient(var(--hud),var(--hud)) 100% 0/16px 1px,linear-gradient(var(--hud),var(--hud)) 100% 0/1px 16px,linear-gradient(var(--hud),var(--hud)) 0 100%/16px 1px,linear-gradient(var(--hud),var(--hud)) 0 100%/1px 16px,linear-gradient(var(--hud),var(--hud)) 100% 100%/16px 1px,linear-gradient(var(--hud),var(--hud)) 100% 100%/1px 16px;background-repeat:no-repeat;opacity:.55}
+.flag{position:absolute;left:18px;top:18px;z-index:1;background:var(--sig);color:#1c0c04;font-size:14px;font-weight:600;padding:3px 9px;border-radius:3px}
+.car .in{padding:16px 18px 18px;display:grid;gap:12px;flex:1}.car h3{font-size:22px}.car .sub{font-size:15px;color:var(--mut);margin-top:3px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:15px}.pr{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}.pr b{font:600 27px/1 "Saira Semi Condensed",Saira,sans-serif}.pr span{font-size:15px;color:var(--hud)}
+#none{padding:34px;text-align:center}#none .btn{margin-top:14px}
+@media(max-width:760px){.filt{grid-template-columns:1fr 1fr}.filt>:first-child,.filt>:last-child{grid-column:1/-1}}
+</style>
+<section class="band" id="fahrzeuge"><div class="wrap">
+  <div class="top"><h2>Unser Bestand</h2><p class="mut" id="cnt" aria-live="polite"></p></div>
+  <div id="chips"></div>
+  <div class="filt glass">
+    <div><label for="fp">Preis bis <b id="fpv" class="num" style="color:var(--ink)"></b></label><div class="scale" id="scale"></div><input type="range" id="fp" min="8000" max="36000" step="500" value="36000"></div>
+    <div><label for="ff">Antrieb</label><select id="ff"></select></div>
+    <div><label for="fg">Getriebe</label><select id="fg"><option value="">Alle</option><option>Automatik</option><option>Schaltung</option></select></div>
+    <div><label for="fs">Sortieren</label><select id="fs"><option value="price">Preis aufsteigend</option><option value="-price">Preis absteigend</option><option value="km">Wenig Kilometer</option><option value="-y">Neueste Erstzulassung</option></select></div>
+  </div>
+  <div id="grid"></div>
+</div></section>
+
+<style>
+#finanzierung{background:var(--bg2);border-block:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:center}
+.gauge{position:relative;max-width:470px;margin:auto;width:100%}.gauge svg{display:block;width:100%}.gauge div{position:absolute;inset:auto 0 4%;text-align:center}.gauge b{display:block;font:600 clamp(44px,8vw,72px)/1 "Saira Semi Condensed",Saira,sans-serif}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:14px}.row label{margin:0}.row b{font-weight:600}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:18px 0;font-size:15px}dt{color:var(--mut)}dd{margin:0;text-align:right}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="finanzierung"><div class="wrap two">
+  <div><h2>Rate berechnen</h2><p class="mut" style="margin:12px 0 20px">Wählen Sie ein Auto, Anzahlung und Laufzeit. Die Rate ändert sich sofort.</p>
+    <label for="cc">Fahrzeug</label><select id="cc"></select>
+    <div class="row"><label for="cd">Anzahlung</label><b id="cdv" class="num"></b></div><input type="range" id="cd" min="0" max="50" step="5" value="20">
+    <div class="row"><label for="cm">Laufzeit</label><b id="cmv" class="num"></b></div><input type="range" id="cm" min="24" max="84" step="12" value="60">
+  </div>
+  <div><div class="gauge"><svg viewBox="0 0 400 215" id="gsvg" aria-hidden="true"></svg><div><b id="rate" class="num"></b><span class="mut">im Monat</span></div></div>
+    <dl id="fdl" class="num"></dl><button class="btn pri" id="freq" style="width:100%">Finanzierung anfragen</button>
+    <p class="mut" style="font-size:14px;margin-top:12px">Rechenbeispiel, kein Angebot. Bonität vorausgesetzt.</p></div>
+</div></section>
+
+<style>
+#ankauf form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px}#ankauf .w{grid-column:1/-1}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:18px}.steps li{padding-left:20px;border-left:1px solid var(--hud)}.steps b{display:block;font-size:18px;font-weight:600}
+.done{padding:26px;border:1px solid var(--ok);border-radius:6px;background:rgba(142,230,176,.08)}.done b{display:block;font-size:20px;margin-bottom:4px}
+</style>
+<section class="band" id="ankauf"><div class="wrap two" style="align-items:start">
+  <div><h2>Wir kaufen Ihr Auto</h2><ol class="steps"><li><b>Daten senden</b><span class="mut">Marke, Kilometer und Erstzulassung reichen für den Anfang.</span></li><li><b>Termin vor Ort</b><span class="mut">Wir prüfen den Wagen gemeinsam mit Ihnen, etwa 30 Minuten.</span></li><li><b>Geld erhalten</b><span class="mut">Überweisung oder Verrechnung mit Ihrem neuen Auto. Die Abmeldung übernehmen wir.</span></li></ol></div>
+  <div id="sellbox"><form class="glass" id="sell"><div class="w"><label for="s1">Marke und Modell</label><input id="s1" required placeholder="z. B. Kompaktwagen 1.6 Diesel"></div><div><label for="s2">Erstzulassung</label><input id="s2" required placeholder="06/2018"></div><div><label for="s3">Kilometerstand</label><input id="s3" required inputmode="numeric" placeholder="85.000"></div><div><label for="s4">Ihr Name</label><input id="s4" required autocomplete="name"></div><div><label for="s5">Telefon</label><input id="s5" type="tel" required autocomplete="tel"></div><button class="btn pri w">Ankauf anfragen</button></form></div>
+</div></section>
+
+<style>
+#kontakt{background:var(--bg2);border-top:1px solid var(--line)}.info{display:grid;gap:22px;margin-top:24px}.info h3{font-size:20px;margin-bottom:5px}
+.state{display:inline-flex;align-items:center;gap:9px}.state::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sig)}.state.on::before{background:var(--ok)}
+.book{display:grid;gap:14px;padding:22px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}.opts button{min-height:46px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;line-height:1.2;font-size:15px;padding:5px}.opts button[aria-pressed=true]{background:var(--hud);color:#07161a;border-color:var(--hud)}
+.book .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:15px}footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}footer button{background:none;border:0;padding:10px 0;cursor:pointer;color:var(--mut);min-height:44px}footer button:hover{color:var(--ink)}footer span{margin-right:auto}
+</style>
+<section class="band" id="kontakt"><div class="wrap two" style="align-items:start">
+  <div><h2>Probefahrt buchen</h2><div class="info">
+    <div><h3>Öffnungszeiten</h3><p>Mo bis Fr 9–18 Uhr, Sa 9–14 Uhr</p><p class="state" id="open"></p></div>
+    <div><h3>Adresse</h3><p data-addr></p></div>
+    <div><h3>Telefon und WhatsApp</h3><p data-tel class="num"></p></div>
+    <div><h3>Bei jedem Kauf dabei</h3><p class="mut">12 Monate Gebrauchtwagengarantie. Die Zulassung übernehmen wir auf Wunsch.</p></div>
+  </div></div><div id="cbook"></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 <b data-name style="font-weight:500">Muster Automobile</b></span><button data-legal="Impressum">Impressum</button><button data-legal="Datenschutz">Datenschutz</button><button id="opdeal">Händleransicht</button><button id="opset">Demo anpassen</button></div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(1120px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:8px;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:rgba(4,8,10,.76)}dialog[open]{border:1px solid var(--line)}
+.x{display:block;position:sticky;top:10px;margin:10px 10px -56px auto;z-index:5;width:46px;height:46px;border-radius:4px;border:1px solid var(--line);background:rgba(13,19,23,.85);cursor:pointer;font-size:24px;line-height:1}
+.big{position:relative;aspect-ratio:16/8.8;clear:none}.big canvas{width:100%;height:100%;display:block;background:#17222a}.hots{transition:opacity .25s}.hots.off{opacity:0;pointer-events:none}.hot span{position:absolute;left:50%;top:38px;transform:translateX(-50%);font-size:14px;white-space:nowrap;background:rgba(13,19,23,.75);padding:1px 7px;border-radius:3px}.hot{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;cursor:pointer}.hot::before{content:"";position:absolute;inset:11px;border:1.5px solid var(--hud);border-radius:50%;background:rgba(13,19,23,.4)}.hot::after{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--hud)}.hot[aria-pressed=true]::before{inset:4px;border-style:dashed}
+.bigw{position:relative}.mo{display:none}#hotx{position:absolute;left:14px;bottom:14px;padding:10px 14px;max-width:min(330px,calc(100% - 28px));font-size:15px;line-height:1.35}
+#thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px clamp(16px,3vw,34px) 2px}#thumbs button{flex:0 0 112px;padding:0;background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;font-size:14px;text-align:left}#thumbs button[aria-current=true]{border-color:var(--hud);box-shadow:inset 0 -3px var(--hud)}#thumbs img{width:110px;height:60px;object-fit:cover}#thumbs span{display:block;padding:4px 8px 6px}#play{display:grid!important;place-items:center;min-height:86px;text-align:center!important;color:var(--hud)}
+.dt{padding:22px clamp(16px,3vw,34px) 34px;display:grid;grid-template-columns:1.5fr 1fr;gap:34px}.dt h2{font-size:clamp(28px,4vw,40px)}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0}.spec div{background:var(--bg);padding:11px 13px;font-size:14px;color:var(--mut)}.spec b{display:block;color:var(--ink);font-size:17px;font-weight:500}
+.eq{columns:2;padding:0;list-style:none;margin:12px 0 0}.eq li{padding:4px 0 4px 20px;position:relative;break-inside:avoid}.eq li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:4px;border:solid var(--hud);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.buy{padding:20px;display:grid;gap:12px;align-self:start}.buy .p{font:600 42px/1 "Saira Semi Condensed",Saira,sans-serif}
+.pad{padding:34px clamp(16px,3vw,32px) 32px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}.kpi div{border-top:1px solid var(--hud);padding-top:8px;font-size:14px;color:var(--mut)}.kpi b{display:block;font:600 34px/1.1 "Saira Semi Condensed",Saira,sans-serif;color:var(--ink)}
+.lead{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:15px 0;border-top:1px solid var(--line)}.lead p{grid-column:1/-1;font-size:15px;color:var(--mut)}.lead .new{color:var(--sig);font-weight:500}.lead button{grid-column:1/-1;justify-self:start;min-height:44px}
+@media(max-width:800px){.dt{grid-template-columns:minmax(0,1fr);gap:22px}.buy{grid-row:1}.mo{display:block}.dt>:first-child>h2{display:none}#hotx{position:static;max-width:none;margin:12px 16px 0}dialog{border-radius:0;min-height:100dvh}}@media(max-width:480px){.eq{columns:1}}
+</style>
+<dialog id="dcar" aria-label="Fahrzeugdetails"></dialog><dialog id="dinfo" aria-label="Information" style="max-width:760px"></dialog>
+
+<style>
+#fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.5);min-height:54px}
+#chat{position:fixed;right:16px;bottom:16px;z-index:40;width:min(420px,calc(100vw - 32px));height:min(680px,calc(100dvh - 100px));display:none;flex-direction:column;background:rgba(16,25,31,.9);box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}#chat.on{display:flex}
+.ch{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}.ch div{flex:1;line-height:1.25}.ch b{font-weight:600}.ch small{font-size:14px;color:var(--mut)}.ch button{width:44px;height:44px;background:none;border:0;font-size:24px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.m{max-width:88%;padding:10px 14px;border-radius:6px;white-space:pre-line;overflow-wrap:anywhere;flex:none}.m.b{background:#1b2a32;border-left:2px solid var(--hud);align-self:flex-start}.m.u{background:var(--hud);color:#07161a;align-self:flex-end}
+.mc{display:grid;grid-template-columns:104px 1fr;gap:12px;background:#0f181d;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;padding:0;text-align:left;width:100%;flex:none;align-items:center}.mc:hover{border-color:var(--hud)}.mc img{width:104px;height:84px;object-fit:cover}.mc b{display:block;font-weight:600;line-height:1.25}.mc span{font-size:14px;color:var(--mut);display:block}
+.acts,#sug{display:flex;gap:8px;flex-wrap:wrap;flex:none}.acts button,#sug button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-size:15px}.acts button:hover,#sug button:hover{border-color:var(--hud)}
+#sug{padding:0 16px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sug button{flex:none}
+#log .book{padding:16px;flex:none}.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hud);margin-right:5px;animation:bl 1s infinite alternate}.dots i:nth-child(2){animation-delay:.25s}.dots i:nth-child(3){animation-delay:.5s}@keyframes bl{from{opacity:.2}}
+#ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+@media(max-width:560px){#chat{inset:0;width:auto;height:100%;border-radius:0;border:0;background:#10191f}}
+</style>
+<button id="fab" class="btn pri" data-chat><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h16v11H10l-4 4v-4H3z"/></svg>Frage stellen</button>
+<div id="chat" class="glass" role="dialog" aria-label="Chat mit dem Assistenten">
+  <div class="ch"><div><b>Digitaler Assistent</b><br><small>Automatische Antworten, rund um die Uhr</small></div><button id="cx" aria-label="Chat schließen">×</button></div>
+  <div id="log" aria-live="polite"></div><div id="sug"></div>
+  <form id="ask"><input id="q" aria-label="Ihre Frage" placeholder="Ihre Frage" autocomplete="off" enterkeyhint="send"><button class="btn pri">Senden</button></form>
+</div>
+
+<script src="data.js"></script>
+<script src="cam.js"></script>
+<script src="bot.js"></script>
+<script src="app.js"></script>
+</body></html>
