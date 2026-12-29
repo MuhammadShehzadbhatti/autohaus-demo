@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Videos für Autohändler</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:Saira;src:url(../fonts/saira-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Saira;src:url(../fonts/saira-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box}
+body{margin:0;background:#111418;color:#fff;font:400 18px/1.5 Saira,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;line-height:1.15;font-weight:600}
+h2{font-size:28px;line-height:1.2;font-weight:600}
+h3{font-size:22px;line-height:1.25;font-weight:600}
+.t{padding:26px 20px 18px}
+.t p{margin-top:8px;color:#d3d7dd}
+video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+.c{padding:16px 20px 34px}
+.c p{color:#d3d7dd}
+.b{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border-radius:8px;background:#ffbe3c;color:#111418;font-weight:600;text-decoration:none}
+.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{padding:10px 20px 44px;color:#d3d7dd}
+@media(min-width:760px){
+ main{max-width:1160px;margin:0 auto;padding:24px 20px}
+ .top{display:grid;grid-template-columns:360px 1fr;gap:44px;align-items:center}
+ .top .t{order:2}
+ h1{font-size:48px}
+ .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+ video{border-radius:8px}
+ .c{padding:14px 0 26px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="top">
+<div class="t"><h1>So kann Ihr Auto aussehen</h1><p>Aus normalen Handyfotos, mit deutscher Stimme und Musik. Tippen Sie auf das Video und schalten Sie den Ton ein.</p></div>
+<video src="werbung.mp4" poster="werbung.jpg" controls playsinline preload="metadata" aria-label="Beispielwerbung für einen Opel Astra, 30 Sekunden, mit Ton"></video>
+</section>
+<div class="t"><h2>Welcher Stil passt zu Ihnen?</h2><p id="hint">Merken Sie sich einfach die Nummer.</p></div>
+<section class="g" id="g"></section>
+<footer>Farbe und Zustand des Autos bleiben echt. Hintergrund und Licht sind neu. Die Angaben und Preise sind Beispiele.</footer>
+</main>
+<script>
+// Your WhatsApp number with country code, digits only, e.g. "4917612345678". Empty = no buttons.
+var WHATSAPP = "";
+var S = [
+ ["Showroom", "Für sportliche und dunkle Autos"],
+ ["Weiß", "Klar und seriös, passt zu jedem Auto"],
+ ["HUD", "Technisch, gut für Elektro und neue Modelle"],
+ ["Stadt am Abend", "Für SUV und gehobene Klasse"],
+ ["Angebot", "Wenn der Preis im Mittelpunkt steht"],
+ ["Neu eingetroffen", "Für jedes neue Auto auf dem Hof"]
+];
+var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("g").innerHTML = S.map(function (s, i) {
+  var n = i + 1, q = encodeURIComponent("Guten Tag, mir gefällt Stil " + n + " (" + s[0] + ") für unsere Autos.");
+  return '<article><video src="stil-' + n + '.mp4" poster="stil-' + n + '.jpg" muted loop playsinline preload="none"' + (still ? " controls" : "") + ' aria-label="Stil ' + n + ', ' + s[0] + '"></video><div class="c"><h3>' + n + ". " + s[0] + "</h3><p>" + s[1] + "</p>" +
+    (WHATSAPP ? '<a class="b" href="https://wa.me/' + WHATSAPP + "?text=" + q + '">Diesen Stil möchte ich</a>' : "") + "</div></article>";
+}).join("");
+if (WHATSAPP) document.getElementById("hint").textContent = "Tippen Sie auf Ihren Favoriten. WhatsApp öffnet sich mit einer fertigen Nachricht.";
+if (!still) {
+  var o = new IntersectionObserver(function (e) {
+    e.forEach(function (x) { if (x.isIntersecting) { var p = x.target.play(); if (p) p.catch(function () { x.target.controls = true; }); } else x.target.pause(); });
+  }, { threshold: 0.35 });
+  document.querySelectorAll("#g video").forEach(function (v) { o.observe(v); });
+}
+</script>
+</body>
+</html>

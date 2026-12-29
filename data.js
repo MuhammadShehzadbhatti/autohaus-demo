@@ -1,5 +1,5 @@
 // Alles, was pro Händler getauscht wird
-const SHOP={name:'Muster Automobile',addr:'Musterstraße 12, 90763 Fürth',tel:'0911 555 0142'};
+const SHOP={name:'Muster Automobile',addr:'91058 Erlangen',tel:'+49 176 47310718'};
 const RATE=6.49; // effektiver Jahreszins in %
 const CARS=[
 {id:'city',make:'Luma',model:'1',trim:'1.0 Style',body:'Kleinwagen',fuel:'Benzin',gear:'Schaltung',ez:'05/2020',km:48700,ps:75,price:9490,color:'Rot',own:2,tuv:'12/2028',cons:'4,9 l',co2:'D',seats:4,tow:0,acc:'13,9 s',boot:240,eq:['Klimaanlage','Bluetooth','Isofix','Einparkhilfe hinten','Allwetterreifen','Tempomat'],hot:{light:'Halogenlicht mit LED-Tagfahrlicht',wheel:'15 Zoll, Allwetterreifen mit 6 mm Profil',door:'Kleiner Kratzer an der hinteren Tür rechts, etwa 3 cm'}},
